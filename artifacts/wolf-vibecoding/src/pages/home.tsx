@@ -10,127 +10,154 @@ export default function Home() {
         className="scroll-mt-24 min-h-[100svh] flex items-center pt-24 md:pt-32"
       >
         <div className="mx-auto max-w-7xl px-6 md:px-10 w-full">
-          <div className="max-w-4xl">
+          <div className="max-w-5xl">
             <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-6">
-              {/* 占位标语，后续填充 */}
-              Wolf · Vibecoding
+              {/* 占位标识，后续填充 */}
+              English Modernist · 1882—1941
             </p>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-semibold leading-[1.05] tracking-tight">
-              {/* 占位主标题 */}
-              一句话主张
-              <br />
-              将在此处呈现。
+            <h1 className="font-serif font-medium tracking-tight leading-[1.08]">
+              <span className="block text-6xl md:text-8xl lg:text-[9rem]">
+                Virginia
+              </span>
+              <span className="block italic text-6xl md:text-8xl lg:text-[9rem] mt-2">
+                Woolf
+              </span>
             </h1>
-            <p className="mt-8 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-              {/* 占位副标题 */}
-              这里是品牌的简短介绍区域，后续会替换为正式文案。
+            <p className="mt-10 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed font-serif italic">
+              {/* 占位副标题，后续替换为正式引语或介绍 */}
+              "一句标志性引言或简短介绍将在此处呈现。"
             </p>
 
             <div className="mt-12 flex flex-wrap items-center gap-6">
               <a
-                href="#works"
+                href="#life"
                 className="group inline-flex items-center gap-2 bg-foreground text-background px-6 py-3 text-sm tracking-wide hover:opacity-85 transition-opacity"
               >
-                查看作品
+                走进她的世界
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a
-                href="#contact"
+                href="#works"
                 className="text-sm tracking-wide border-b border-foreground pb-1 hover:opacity-70 transition-opacity"
               >
-                联系我们
+                浏览作品
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 关于 */}
+      {/* 生平 */}
       <Section
-        id="about"
-        eyebrow="About"
-        title="关于伍尔夫 Vibecoding"
-        description="此处为关于板块的占位描述，后续将补充关于品牌、理念与团队的详细介绍。"
+        id="life"
+        eyebrow="Life"
+        title="生平"
+        description="此处为生平板块的占位描述。后续将填入她的童年、布鲁姆斯伯里时期、婚姻与晚年等关键阶段。"
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="border-t border-foreground/15 pt-6">
-              <p className="text-xs tracking-[0.25em] uppercase text-muted-foreground mb-3">
-                0{i}
+        <ol className="relative border-l border-foreground/20 pl-8 space-y-12">
+          {[
+            { year: "1882", label: "出生节点占位" },
+            { year: "1904", label: "重要事件占位" },
+            { year: "1925", label: "代表作出版占位" },
+            { year: "1941", label: "晚年与离世占位" },
+          ].map((item) => (
+            <li key={item.year} className="relative">
+              <span className="absolute -left-[37px] top-2 h-2 w-2 rounded-full bg-foreground" />
+              <p className="font-serif text-3xl md:text-4xl italic">
+                {item.year}
               </p>
-              <h3 className="text-lg font-semibold mb-2">板块标题占位</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                此处为正文占位，后续将替换为实际内容。
+              <p className="mt-2 text-sm md:text-base text-muted-foreground leading-relaxed max-w-xl">
+                {item.label}，正文内容将在后续填充。
               </p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </Section>
 
       {/* 作品 */}
       <Section
         id="works"
         eyebrow="Works"
-        title="精选作品"
-        description="此区域用于展示精选案例与作品集，后续将填充具体内容。"
+        title="代表作品"
+        description="此区域将依次呈现她的代表小说、散文与评论作品，后续填充封面、年份与简介。"
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          {[1, 2, 3, 4].map((i) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {[
+            "Mrs Dalloway",
+            "To the Lighthouse",
+            "Orlando",
+            "The Waves",
+            "A Room of One's Own",
+            "Three Guineas",
+          ].map((title, i) => (
             <article
-              key={i}
-              className="group bg-card border border-foreground/10 aspect-[4/3] flex items-end p-6 hover:border-foreground/30 transition-colors"
+              key={title}
+              className="group bg-card border border-foreground/10 aspect-[3/4] flex flex-col justify-between p-6 hover:border-foreground/30 transition-colors"
             >
+              <p className="text-xs tracking-[0.25em] uppercase text-muted-foreground">
+                Work · 0{i + 1}
+              </p>
               <div>
-                <p className="text-xs tracking-[0.25em] uppercase text-muted-foreground mb-2">
-                  Project 0{i}
+                <p className="text-xs text-muted-foreground mb-2">YEAR</p>
+                <h3 className="font-serif text-2xl md:text-3xl italic leading-tight">
+                  {title}
+                </h3>
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                  简介占位，后续填充。
                 </p>
-                <h3 className="text-xl font-semibold">作品标题占位</h3>
               </div>
             </article>
           ))}
         </div>
       </Section>
 
-      {/* 服务 */}
+      {/* 名言 */}
       <Section
-        id="services"
-        eyebrow="Services"
-        title="我们提供"
-        description="此区域用于呈现核心服务与能力清单，后续填充。"
+        id="quotes"
+        eyebrow="Quotes"
+        title="她说"
+        description="此处展示她在小说与随笔中留下的金句，后续将逐条填入。"
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-foreground/10 border border-foreground/10">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-foreground/10 border border-foreground/10">
+          {[1, 2, 3, 4].map((i) => (
+            <blockquote
               key={i}
-              className="bg-background p-8 hover:bg-card transition-colors"
+              className="bg-background p-8 md:p-10 flex flex-col justify-between gap-6"
             >
-              <p className="text-xs tracking-[0.25em] uppercase text-muted-foreground mb-3">
-                0{i}
+              <p className="font-serif text-xl md:text-2xl italic leading-snug">
+                "一句尚未填入的引言占位将在此处呈现。"
               </p>
-              <h3 className="text-lg font-semibold mb-2">服务名称占位</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                简短的服务描述将在此处呈现。
-              </p>
-            </div>
+              <footer className="text-xs tracking-[0.25em] uppercase text-muted-foreground">
+                — 出处占位 · 0{i}
+              </footer>
+            </blockquote>
           ))}
         </div>
       </Section>
 
-      {/* 联系 */}
+      {/* 影响 */}
       <Section
-        id="contact"
-        eyebrow="Contact"
-        title="开始一次对话"
-        description="如果你对我们的工作感兴趣，欢迎联系。具体联系方式将在后续填充。"
+        id="legacy"
+        eyebrow="Legacy"
+        title="影响与遗产"
+        description="此处用于呈现她对现代主义文学、女性主义与意识流叙事的深远影响，后续填充。"
       >
-        <div className="flex flex-wrap gap-4">
-          <a
-            href="mailto:hello@example.com"
-            className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3 text-sm tracking-wide hover:opacity-85 transition-opacity"
-          >
-            发送邮件
-            <ArrowRight className="h-4 w-4" />
-          </a>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {[
+            "现代主义文学",
+            "女性主义思想",
+            "意识流叙事",
+          ].map((title, i) => (
+            <div key={title} className="border-t border-foreground/15 pt-6">
+              <p className="text-xs tracking-[0.25em] uppercase text-muted-foreground mb-3">
+                0{i + 1}
+              </p>
+              <h3 className="font-serif text-2xl italic mb-3">{title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                正文占位，后续将替换为对该方向影响的具体描述。
+              </p>
+            </div>
+          ))}
         </div>
       </Section>
     </>

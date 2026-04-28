@@ -122,7 +122,7 @@
   --sidebar-ring: 0 0% 0%;
 
   --app-font-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
-  --app-font-serif: 'Source Han Serif SC', 'Noto Serif SC', Georgia, serif;
+  --app-font-serif: 'Cormorant Garamond', 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', Georgia, serif;
   --app-font-mono: 'JetBrains Mono', Menlo, monospace;
   --radius: .375rem;
 

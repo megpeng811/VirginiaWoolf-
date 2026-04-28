@@ -3,10 +3,10 @@ import { Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
   { label: "首页", href: "#home" },
-  { label: "关于", href: "#about" },
+  { label: "生平", href: "#life" },
   { label: "作品", href: "#works" },
-  { label: "服务", href: "#services" },
-  { label: "联系", href: "#contact" },
+  { label: "名言", href: "#quotes" },
+  { label: "影响", href: "#legacy" },
 ];
 
 export function SiteHeader() {
@@ -33,9 +33,14 @@ export function SiteHeader() {
         <div className="flex h-16 md:h-20 items-center justify-between">
           <a
             href="#home"
-            className="text-base md:text-lg font-semibold tracking-wide hover:opacity-70 transition-opacity"
+            className="flex items-baseline gap-2 hover:opacity-70 transition-opacity"
           >
-            伍尔夫 Vibecoding
+            <span className="font-serif text-xl md:text-2xl italic tracking-tight">
+              Virginia Woolf
+            </span>
+            <span className="text-xs tracking-[0.25em] uppercase text-muted-foreground hidden sm:inline">
+              1882—1941
+            </span>
           </a>
 
           <nav className="hidden md:flex items-center gap-10">
