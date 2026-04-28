@@ -1,5 +1,7 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Link } from "wouter";
 import { Section } from "@/components/section";
+import { WORKS } from "@/data/works";
 import heroPortrait from "@assets/2_1777360226721.jpg";
 
 export default function Home() {
@@ -17,16 +19,13 @@ export default function Home() {
             alt="Virginia Woolf"
             className="absolute inset-y-0 right-0 h-full w-full md:w-[65%] object-cover object-center opacity-35 mix-blend-multiply"
           />
-          {/* 左侧渐变遮罩，保证文字可读性 */}
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/30 md:via-background/60 md:to-transparent" />
-          {/* 整体再叠一层底色，弱化照片对比度 */}
           <div className="absolute inset-0 bg-background/30" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-10 w-full">
           <div className="max-w-5xl">
             <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-6">
-              {/* 占位标识，后续填充 */}
               English Modernist · 1882—1941
             </p>
             <h1 className="font-serif font-medium tracking-tight leading-[1.08]">
@@ -44,7 +43,7 @@ export default function Home() {
 
             <div className="mt-12 flex flex-wrap items-center gap-6">
               <a
-                href="#life"
+                href="#about"
                 className="group inline-flex items-center gap-2 bg-foreground text-background px-6 py-3 text-sm tracking-wide hover:opacity-85 transition-opacity"
               >
                 走进她的世界
@@ -61,12 +60,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 生平 */}
+      {/* 关于她 */}
       <Section
-        id="life"
-        eyebrow="Life"
-        title="生平"
-        description="此处为生平板块的占位描述。后续将填入她的童年、布鲁姆斯伯里时期、婚姻与晚年等关键阶段。"
+        id="about"
+        eyebrow="About Her"
+        title="关于她"
+        description="此处为关于她的总览板块，后续将填入她的成长背景、思想形成、布鲁姆斯伯里时期、婚姻、写作历程与晚年等内容。"
       >
         <ol className="relative border-l border-foreground/20 pl-8 space-y-12">
           {[
@@ -93,58 +92,33 @@ export default function Home() {
         id="works"
         eyebrow="Works"
         title="代表作品"
-        description="此区域将依次呈现她的代表小说、散文与评论作品，后续填充封面、年份与简介。"
+        description="点击任一作品卡片可进入详情页，详情内容将在后续逐部填充。"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {[
-            "Mrs Dalloway",
-            "To the Lighthouse",
-            "Orlando",
-            "The Waves",
-            "A Room of One's Own",
-            "Three Guineas",
-          ].map((title, i) => (
-            <article
-              key={title}
-              className="group bg-card border border-foreground/10 aspect-[3/4] flex flex-col justify-between p-6 hover:border-foreground/30 transition-colors"
+          {WORKS.map((work, i) => (
+            <Link
+              key={work.slug}
+              href={`/works/${work.slug}`}
+              className="group bg-card border border-foreground/10 aspect-[3/4] flex flex-col justify-between p-6 hover:border-foreground/40 hover:bg-card/60 transition-all"
             >
-              <p className="text-xs tracking-[0.25em] uppercase text-muted-foreground">
-                Work · 0{i + 1}
-              </p>
+              <div className="flex items-start justify-between">
+                <p className="text-xs tracking-[0.25em] uppercase text-muted-foreground">
+                  Work · 0{i + 1}
+                </p>
+                <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-all group-hover:text-foreground group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </div>
               <div>
-                <p className="text-xs text-muted-foreground mb-2">YEAR</p>
+                <p className="text-xs text-muted-foreground mb-2">
+                  {work.year}
+                </p>
                 <h3 className="font-serif text-2xl md:text-3xl italic leading-tight">
-                  {title}
+                  {work.title}
                 </h3>
                 <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                  简介占位，后续填充。
+                  {work.summary}
                 </p>
               </div>
-            </article>
-          ))}
-        </div>
-      </Section>
-
-      {/* 名言 */}
-      <Section
-        id="quotes"
-        eyebrow="Quotes"
-        title="她说"
-        description="此处展示她在小说与随笔中留下的金句，后续将逐条填入。"
-      >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-foreground/10 border border-foreground/10">
-          {[1, 2, 3, 4].map((i) => (
-            <blockquote
-              key={i}
-              className="bg-background p-8 md:p-10 flex flex-col justify-between gap-6"
-            >
-              <p className="font-serif text-xl md:text-2xl italic leading-snug">
-                "一句尚未填入的引言占位将在此处呈现。"
-              </p>
-              <footer className="text-xs tracking-[0.25em] uppercase text-muted-foreground">
-                — 出处占位 · 0{i}
-              </footer>
-            </blockquote>
+            </Link>
           ))}
         </div>
       </Section>
@@ -157,11 +131,7 @@ export default function Home() {
         description="此处用于呈现她对现代主义文学、女性主义与意识流叙事的深远影响，后续填充。"
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {[
-            "现代主义文学",
-            "女性主义思想",
-            "意识流叙事",
-          ].map((title, i) => (
+          {["现代主义文学", "女性主义思想", "意识流叙事"].map((title, i) => (
             <div key={title} className="border-t border-foreground/15 pt-6">
               <p className="text-xs tracking-[0.25em] uppercase text-muted-foreground mb-3">
                 0{i + 1}

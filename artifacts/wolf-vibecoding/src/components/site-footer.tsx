@@ -21,22 +21,17 @@ export function SiteFooter() {
           </p>
           <ul className="space-y-2 text-sm">
             <li>
-              <a href="#life" className="hover:opacity-60 transition-opacity">
-                生平
+              <a href="/#about" className="hover:opacity-60 transition-opacity">
+                关于她
               </a>
             </li>
             <li>
-              <a href="#works" className="hover:opacity-60 transition-opacity">
+              <a href="/#works" className="hover:opacity-60 transition-opacity">
                 作品
               </a>
             </li>
             <li>
-              <a href="#quotes" className="hover:opacity-60 transition-opacity">
-                名言
-              </a>
-            </li>
-            <li>
-              <a href="#legacy" className="hover:opacity-60 transition-opacity">
+              <a href="/#legacy" className="hover:opacity-60 transition-opacity">
                 影响
               </a>
             </li>
