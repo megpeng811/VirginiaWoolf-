@@ -4,6 +4,8 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+Primary artifact: **伍尔夫 Vibecoding** — a brand website at `artifacts/wolf-vibecoding/`. Minimal layout, beige background `#e3e2dd`, black text `#000000`. Currently a structural framework with placeholder content (Home/Hero, About, Works, Services, Contact sections); content will be filled in step by step.
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces
