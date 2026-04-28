@@ -39,6 +39,7 @@ export default function WorkDetail() {
           <h1 className="font-serif text-5xl md:text-7xl italic leading-[1.05] tracking-tight">
             {work.title}
           </h1>
+          <p className="mt-3 text-lg text-muted-foreground">{work.titleZh}</p>
           <div className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-sm">
             <div>
               <p className="text-xs tracking-[0.25em] uppercase text-muted-foreground mb-1">
@@ -69,7 +70,6 @@ export default function WorkDetail() {
             </p>
             <div className="text-base leading-relaxed text-muted-foreground space-y-4">
               <p>{work.description}</p>
-              <p>更多段落与节选将在后续逐步填充。</p>
             </div>
           </div>
         </section>

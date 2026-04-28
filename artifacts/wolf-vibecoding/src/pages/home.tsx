@@ -109,12 +109,15 @@ export default function Home() {
               </div>
               <div>
                 <p className="text-xs text-muted-foreground mb-2">
-                  {work.year}
+                  {work.year} · {work.type}
                 </p>
                 <h3 className="font-serif text-2xl md:text-3xl italic leading-tight">
                   {work.title}
                 </h3>
-                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {work.titleZh}
+                </p>
+                <p className="mt-4 text-sm text-muted-foreground leading-relaxed line-clamp-3">
                   {work.summary}
                 </p>
               </div>
