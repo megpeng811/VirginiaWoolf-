@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/section";
+import heroPortrait from "@assets/2_1777360226721.jpg";
 
 export default function Home() {
   return (
@@ -7,9 +8,22 @@ export default function Home() {
       {/* Hero / 首页 */}
       <section
         id="home"
-        className="scroll-mt-24 min-h-[100svh] flex items-center pt-24 md:pt-32"
+        className="relative scroll-mt-24 min-h-[100svh] flex items-center pt-24 md:pt-32 overflow-hidden"
       >
-        <div className="mx-auto max-w-7xl px-6 md:px-10 w-full">
+        {/* 底图：维吉尼亚·伍尔夫肖像 */}
+        <div className="pointer-events-none absolute inset-0 z-0">
+          <img
+            src={heroPortrait}
+            alt="Virginia Woolf"
+            className="absolute inset-y-0 right-0 h-full w-full md:w-[65%] object-cover object-center opacity-35 mix-blend-multiply"
+          />
+          {/* 左侧渐变遮罩，保证文字可读性 */}
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/30 md:via-background/60 md:to-transparent" />
+          {/* 整体再叠一层底色，弱化照片对比度 */}
+          <div className="absolute inset-0 bg-background/30" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-10 w-full">
           <div className="max-w-5xl">
             <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-6">
               {/* 占位标识，后续填充 */}
